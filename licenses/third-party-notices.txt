@@ -1,0 +1,7 @@
+# Third-party notices
+
+- Astro — MIT. https://github.com/withastro/astro/blob/main/LICENSE
+- GSAP / ScrollTrigger — GSAP Standard License (No Charge). https://gsap.com/community/standard-license/ . Commercial hospital-site use is covered; GSAP is not distributed as MIT software.
+- Lucide icons — ISC, with MIT notices for Feather-derived icons. https://lucide.dev/license
+- node-qrcode — MIT. https://github.com/soldair/node-qrcode
+- Manrope, Newsreader, Noto Sans Gujarati, Noto Serif Gujarati — SIL Open Font License; complete license texts are in this directory.

@@ -1,0 +1,9 @@
+(()=>{const bar=document.querySelector('.wg-preview');if(!bar)return;
+const START=Date.parse('2026-12-03T10:00:00+05:30'),END=Date.parse('2026-12-08T10:00:00+05:30');
+const gu=document.documentElement.lang==='gu';const nodes=[...bar.querySelectorAll('[data-wg-digit]')];const note=bar.querySelector('.wg-note');let serverAnchor=null, tickAnchor=0;
+const now=()=>serverAnchor===null?Date.now():serverAnchor+performance.now()-tickAnchor;
+const strings=gu?{before:'૩ ડિસે. • સવારે ૧૦ વાગ્યાથી',live:'ઓફર સમાપ્ત થવામાં',expired:'ઓફર સમાપ્ત થઈ'}:{before:'Starts 3 Dec · 10 AM IST',live:'Offer expires in',expired:'Offer expired'};
+function render(){const t=now(),left=Math.max(0,Math.min(END-START,END-t)),s=Math.ceil(left/1000);const vals=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];nodes.forEach((n,i)=>{const v=String(vals[i]).padStart(2,'0');if(n.textContent!==v)n.textContent=v});const state=t<START?'scheduled':t>=END?'expired':left<=86400000?'urgent':'active';if(bar.dataset.state!==state){bar.dataset.state=state;note.textContent=strings[state==='scheduled'?'before':state==='expired'?'expired':'live'];}bar.style.setProperty('--wg-progress',`${100*left/(END-START)}%`);}
+async function sync(){if(!/^https?:$/.test(location.protocol))return;try{const begin=performance.now();const res=await fetch('/wg-preview-clock.txt?ts='+Date.now(),{method:'HEAD',cache:'no-store'});const end=performance.now(),stamp=Date.parse(res.headers.get('date')||'');if(res.ok&&Number.isFinite(stamp)){serverAnchor=stamp+500+(end-begin)/2;tickAnchor=end;render()}}catch{}}
+render();setInterval(render,250);sync();setInterval(sync,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();sync()}});window.addEventListener('pageshow',render);
+})();
